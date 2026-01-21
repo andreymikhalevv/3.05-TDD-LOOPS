@@ -12,6 +12,11 @@
  */
 export function echo(word, n) {
   // TODO
+  let result = "";
+  for (let i = 0; i < n; i++) {
+    result += word;
+  }
+  return result;
 }
 
 /**
@@ -27,7 +32,25 @@ export function echo(word, n) {
  * echoWithSpace("test", 1); // "test"
  */
 export function echoWithSpace(word, n) {
-  // TODO
+  if (word === "" || n <= 0) return "";
+  {
+    let result = "";
+    for (let i = 0; i < n; i++) {
+      result += word;
+      // Add a space if it's not the last iteration
+      //
+      //i __________i < 2_____________Add space?
+      //0___________true______________yes
+      //1___________true______________yes
+      //2___________false_____________NO
+
+      if (i < n - 1) {
+        result += " ";
+      }
+    }
+    return result;
+    // TODO
+  }
 }
 
 /**
@@ -42,6 +65,14 @@ export function echoWithSpace(word, n) {
  * sumTo(100); // 5050
  */
 export function sumTo(n) {
+  //sumTO(n) = 1 + 2 + 3 + ... + n
+  //sumTo(5) = 1 + 2 + 3 + 4 + 5 = 15
+  if (n <= 0) return 0;
+  let sum = 0;
+  for (let i = 1; i <= n; i++) {
+    sum += i;
+  }
+  return sum;
   // TODO
 }
 
@@ -56,8 +87,18 @@ export function sumTo(n) {
  * sumFromTo(5, 7); // 18
  * @example
  * sumFromTo(2, 2); // 2
+ * @example
+ * sumFromTo(-2,7); is -2 + -1 + 0 + 1 + 2 + 3 + 4 + 5 + 6 + 7 = 25
+ * ___________________(a < 0)______________________________(z = 7)
+ * sumFromTo(-2, 3); // 3
  */
 export function sumFromTo(a, z) {
+  if (a > z) return 0;
+  let sum = 0;
+  for (let i = a; i <= z; i++) {
+    sum += i;
+  }
+  return sum;
   // TODO
 }
 
@@ -73,7 +114,12 @@ export function sumFromTo(a, z) {
  * countdown(5); // logs 5, 4, 3, 2, 1
  */
 export function countdown(n) {
+  if (n <= 0) return;
+  for (let i = n; i >= 1; i--) {
+    console.log(i);
+  }
   // TODO
+  //i-- _______----->  _________i = i - 1
 }
 
 /**
@@ -81,13 +127,18 @@ export function countdown(n) {
  * @returns {number} The sum of all odd numbers from 1 to n, inclusive.
  *
  * @example
- * sumOddsToN(5); // 9
+ * sumOddsToN(5); // 9.    1 + 3 + 5 = 9
  * @example
- * sumOddsToN(10); // 25
+ * sumOddsToN(10); // 25.    1 + 3 + 5 + 7 + 9 = 25
  * @example
- * sumOddsToN(1); // 1
+ * sumOddsToN(1); // 1.     Only 1 is odd between 1 and 1
  */
 export function sumOddsToN(n) {
+  let sum = 0;
+  for (let i = 1; i <= n; i += 2) {
+    sum += i;
+  }
+  return sum;
   // TODO
 }
 
@@ -101,13 +152,25 @@ export function sumOddsToN(n) {
  * @returns {undefined} Undefined if the starting number is <= 0
  *
  * @example
- * getGrowthTime(1, 8); // 60
+ * getGrowthTime(1, 8); // 60.    1 -> 2 (20 min) -> 4 (40 min) -> 8 (60 min)
  * @example
- * getGrowthTime(2, 78); // 120
+ * getGrowthTime(2, 78); // 120.  2 -> 4 (20 min) -> 8 (40 min) -> 16 (60 min) -> 32 (80 min) -> 64 (100 min) -> 128 (120 min)
  * @example
- * getGrowthTime(5, 78); // 80
+ * getGrowthTime(5, 78); // 80.   5 -> 10 (20 min) -> 20 (40 min) -> 40 (60 min) -> 80 (80 min)
  */
 export function getGrowthTime(start, target) {
+  if (start <= 0) return undefined;
+  if (start >= target) return 0;
+
+  let time = 0;
+  let current = start;
+
+  while (current < target) {
+    current *= 2;
+    time += 20;
+  }
+
+  return time;
   // TODO
 }
 
@@ -121,13 +184,25 @@ export function getGrowthTime(start, target) {
  * @returns {undefined} Undefined if start or rate <= 0
  *
  * @example
- * getCompoundTime(100, 0.1, 200); // 8
+ * getCompoundTime(100, 0.1, 200); // 8.   100 -> 110 -> 121 -> 133.1 -> 146.41 -> 161.051 -> 177.1561 -> 194.87171 -> 214.358881
  * @example
  * getCompoundTime(2000, 0.05, 5000); // 19
  * @example
  * getCompoundTime(30000, 0.04, 50000); // 14
  */
 export function getCompoundTime(start, rate, target) {
+  if (start <= 0 || rate <= 0) return undefined;
+  if (start >= target) return 0;
+
+  let years = 0;
+  let current = start;
+
+  while (current < target) {
+    current += current * rate;
+    years += 1;
+  }
+
+  return years;
   // TODO
 }
 
@@ -137,8 +212,17 @@ export function getCompoundTime(start, rate, target) {
  * is a leaky colander. Each time you fill the colander and run to the bucket,
  * the colander loses more and more water due to the leakage.
  *
- * Each trip, the colander can carry one less cup of water than the previous trip.
- * The colander can always carry at least one cup of water per trip.
+ * Each trip,
+ *
+ *
+ *  the colander
+ *
+ *
+ * can carry one less cup of water than the previous trip.
+ * The colander can always carry at least one cup of
+ *
+ *
+ *  water per trip.
  *
  * @param {number} colander - The initial cups of water the colander can carry.
  * @param {number} bucket - The cups of water needed to fill the bucket.
@@ -149,11 +233,27 @@ export function getCompoundTime(start, rate, target) {
  * // 5 + 4 + 3 + 2 + 1 + 1 + 1 + 1 >= 18 | 8 trips
  * @example
  * moveWater(5, 11); // 3
- * // 5 + 4 + 3 >= 11 | 3 trips
+ * // 5 + 4 + 3 >= 11 | 3 trips.   5 + 4 + 2 = 11 | 3 trips
  * @example
  * moveWater(7, 3); // 1
  */
 export function moveWater(colander, bucket) {
+  if (colander <= 0) return undefined;
+  if (bucket <= 0) return 0;
+  if (colander >= bucket) return 1;
+
+  let trips = 0; // Number of trips made
+  let currentCapacity = colander; // Current capacity of the colander for this trip
+  let totalWater = 0; // Total water collected so far
+  while (totalWater < bucket) {
+    // Keep making trips until we fill the bucket
+    totalWater += currentCapacity; // Add the current trip's water to the total
+    trips += 1; // Increment the trip count
+    if (currentCapacity > 1) {
+      currentCapacity -= 1; // Decrease capacity for next trip, but not below 1
+    }
+  }
+  return trips;
   // TODO
 }
 
@@ -167,12 +267,23 @@ export function moveWater(colander, bucket) {
  * @param {number} n - The ending number.
  *
  * @example
- * fizzbuzz(6); // logs 1, 2, fizz, 4, buzz, fizz
+ * fizzbuzz(6); // logs 1, 2, fizz, 4, buzz, fizz.   Go up to 6 here
  * @example
- * fizzbuzz(3); // logs 1, 2, fizz
+ * fizzbuzz(3); // logs 1, 2, fizz.  Only go up to 3  here
  * @example
  * fizzbuzz(15); // logs 1, 2, fizz, 4, buzz, fizz, 7, 8, fizz, buzz, 11, fizz, 13, 14, fizzbuzz
  */
 export function fizzbuzz(n) {
-  // TODO
+  for (let i = 1; i <= n; i++) {
+    if (i % 3 === 0 && i % 5 === 0) {
+      console.log("fizzbuzz");
+    } else if (i % 3 === 0) {
+      console.log("fizz");
+    } else if (i % 5 === 0) {
+      console.log("buzz");
+    } else {
+      console.log(i);
+    }
+    // TODO
+  }
 }
